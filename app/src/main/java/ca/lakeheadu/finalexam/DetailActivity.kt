@@ -6,7 +6,14 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import ca.lakeheadu.finalexam.databinding.ActivityDetailBinding
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.toObject
-
+/**
+ * File Name: BMI Calculator
+ * Author Name: Spencer Cloughley
+ * Student ID: 1178551
+ * Date: April 15th 2024
+ * Description: An app to calculate the user's BMI
+ * Version: 1.0 Final exam functionality
+ */
 class DetailActivity : AppCompatActivity()
 {
     private val db = FirebaseFirestore.getInstance();

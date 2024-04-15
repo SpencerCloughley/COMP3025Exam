@@ -22,7 +22,7 @@ class RecyclerAdapter(private var dataSet: List<Data>) :
     override fun onBindViewHolder(viewHolder: ViewHolder, position: Int)
     {
         viewHolder.binding.weightOutput.text = "Weight: " + dataSet[position].weight
-        viewHolder.binding.bmiDbOutput.text = "BMI: " + dataSet[position].bmi
+        viewHolder.binding.bmiOutputDetail.text = "BMI: " + dataSet[position].bmi
         viewHolder.binding.dateOutput.text = dataSet[position].date
     }
 
