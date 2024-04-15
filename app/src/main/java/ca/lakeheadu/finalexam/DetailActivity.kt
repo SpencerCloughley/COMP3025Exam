@@ -7,7 +7,7 @@ import androidx.recyclerview.widget.LinearLayoutManager
 import ca.lakeheadu.finalexam.databinding.ActivityDetailBinding
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.toObject
-import ca.lakeheadu.finalexam.databinding.editWeightBinding
+import ca.lakeheadu.finalexam.databinding.EditWeightBinding
 /**
  * File Name: BMI Calculator
  * Author Name: Spencer Cloughley
@@ -21,7 +21,7 @@ class DetailActivity : AppCompatActivity()
     private val db = FirebaseFirestore.getInstance();
     private val collectionRef = db.collection("BMIs");
     private lateinit var binding: ActivityDetailBinding
-    private lateinit var editWeight: editWeightBinding
+    private lateinit var editWeight: EditWeightBinding
     override fun onCreate(savedInstanceState: Bundle?)
     {
         super.onCreate(savedInstanceState)
@@ -34,6 +34,9 @@ class DetailActivity : AppCompatActivity()
             binding.RecyclerView.apply {
                 layoutManager = LinearLayoutManager(context)
                 adapter = recyclerAdapter
+            }
+            recyclerAdapter.onBMIClick = {bmi ->
+                showEditDialog(bmi)
             }
         }
         // TODO - You should probably replace this
@@ -53,14 +56,18 @@ class DetailActivity : AppCompatActivity()
     }
 
 
-    private fun showEditDialog(){
+    private fun showEditDialog(bmi: Data){
         val dialogTitle = "Edit Task"
         val positiveButtonTitle = "Confirm"
         val builder = AlertDialog.Builder(this)
-        editWeight = editWeightBinding.inflate(layoutInflater)
+        editWeight = EditWeightBinding.inflate(layoutInflater)
 
         builder.setTitle(dialogTitle)
-        builder.setView(editWeightBinding.root)
+        builder.setView(editWeight.root)
+
+        collectionRef.get().addOnSuccessListener {
+
+        }
 
         builder.setPositiveButton(positiveButtonTitle) { dialog, _ ->
             dialog.dismiss()

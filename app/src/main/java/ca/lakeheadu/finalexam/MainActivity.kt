@@ -1,6 +1,8 @@
 package ca.lakeheadu.finalexam
 
 import android.content.Intent
+import android.content.res.ColorStateList
+import android.graphics.Color
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
@@ -11,6 +13,8 @@ import java.util.Date
 class MainActivity : AppCompatActivity()
 {
     private lateinit var binding: ActivityMainBinding
+    private var db = FirebaseFirestore.getInstance();
+    private var collectionRef = db.collection("BMIs");
     override fun onCreate(savedInstanceState: Bundle?)
     {
         super.onCreate(savedInstanceState)
@@ -32,10 +36,6 @@ class MainActivity : AppCompatActivity()
             val weight = Integer.parseInt(binding.weightInput.text.toString())
             val date = Date()
 
-            val db = FirebaseFirestore.getInstance()
-            val collectionRef = db.collection("BMIs")
-
-
             //Test for imperial vs metric
             val imperial = binding.imperial.isChecked
             val metric = binding.metric.isChecked
@@ -51,6 +51,19 @@ class MainActivity : AppCompatActivity()
             //Output BMI to user
             BMI = Math.round(BMI * 100.0) / 100.0
             binding.bmiOutput.text=BMI.toString()
+            binding.progressBar.progress = BMI.toInt()
+            //If Bmi is at the outer bounds change to red
+            if(BMI<=16 || BMI>=35){
+                binding.progressBar.setProgressTintList(ColorStateList.valueOf(Color.RED));
+            }
+            //If Bmi is just bellow change to yellow
+            else if(BMI<=18.5 || BMI>=25){
+                binding.progressBar.setProgressTintList(ColorStateList.valueOf(Color.YELLOW));
+            }
+            //If Bmi is in the middle change to green
+            else if(BMI>18.5){
+                binding.progressBar.setProgressTintList(ColorStateList.valueOf(Color.GREEN));
+            }
 
             //Ensure all data has been entered
             if(name!="" && age!="" && weight.toString()!="" && height!="") {
@@ -68,6 +81,8 @@ class MainActivity : AppCompatActivity()
             binding.nameInput.text.clear()
             binding.heightInput.text.clear()
             binding.weightInput.text.clear()
+            binding.progressBar.setProgressTintList(ColorStateList.valueOf(Color.GREEN));
+            binding.progressBar.progress = 25
             binding.bmiOutput.text="0.0"
         }
 
