@@ -3,7 +3,10 @@ package ca.lakeheadu.finalexam
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import android.util.Log
 import ca.lakeheadu.finalexam.databinding.ActivityMainBinding
+import com.google.firebase.firestore.FirebaseFirestore
+import java.util.Date
 
 class MainActivity : AppCompatActivity()
 {
@@ -22,12 +25,16 @@ class MainActivity : AppCompatActivity()
         //Submit button to calculate BMI
         binding.submitButton.setOnClickListener {
             //Take all information from fields
-            val name = binding.nameInput.text
-            val age = binding.ageInput.text
+            val name = binding.nameInput.text.toString()
+            val age = binding.ageInput.text.toString()
             val height = binding.heightInput.text.toString()
             var doubleHeight = height.toDouble()
             doubleHeight = doubleHeight/100
             val weight = Integer.parseInt(binding.weightInput.text.toString())
+            val date = Date()
+
+            val db = FirebaseFirestore.getInstance()
+            val collectionRef = db.collection("BMIs")
 
 
             //Test for imperial vs metric
@@ -41,9 +48,19 @@ class MainActivity : AppCompatActivity()
             else if(metric){
                 BMI = (weight/(doubleHeight*doubleHeight))
             }
+
             //Output BMI to user
             BMI = Math.round(BMI * 100.0) / 100.0
             binding.bmiOutput.text=BMI.toString()
+
+            //Ensure all data has been entered
+            if(name!="" && age!="" && weight.toString()!="" && height!="") {
+                //Save new BMI to DB
+                val newBMI = Data(weight.toString(), height, BMI.toString(), name, age,date.toString())
+                collectionRef.add(newBMI).addOnSuccessListener { Log.i("Testing", "Success") }
+                    .addOnFailureListener { Log.i("Testing", "Failure") }
+            }
+
         }
 
         //Reset button to reset fields
