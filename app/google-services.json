@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "1096140228353",
+    "project_id": "comp2140-6c7fe",
+    "storage_bucket": "comp2140-6c7fe.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1096140228353:android:a778a9cc644f162b633d00",
+        "android_client_info": {
+          "package_name": "ca.lakehead.todoapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyB1l6JoWbi9cTpS3AQj7ivwcR4CsyeNBuw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
