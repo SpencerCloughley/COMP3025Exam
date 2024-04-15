@@ -28,8 +28,9 @@ class DetailActivity : AppCompatActivity()
         // View Binding setup for Detail Activity
         binding = ActivityDetailBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        val firestore = DataManager()
 
-        getBMIs{bmis->
+        firestore.getBMIs{bmis->
             val recyclerAdapter = RecyclerAdapter(bmis)
             binding.RecyclerView.apply {
                 layoutManager = LinearLayoutManager(context)
@@ -45,14 +46,6 @@ class DetailActivity : AppCompatActivity()
             finish()
         }
 
-    }
-    fun getBMIs(onComplete: (List<Data>)->Unit){
-        collectionRef.get().addOnSuccessListener {result->
-            val bmis = result.mapNotNull{it.toObject<Data>()}
-            onComplete(bmis)
-        }.addOnFailureListener {
-            onComplete(emptyList())
-        }
     }
 
 

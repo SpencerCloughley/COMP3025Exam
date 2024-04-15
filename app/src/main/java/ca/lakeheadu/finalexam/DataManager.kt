@@ -6,11 +6,11 @@ import com.google.firebase.firestore.toObject
 /**
  * DataManager Singleton
  */
-class DataManager private constructor() {
+class DataManager {
     private val db = FirebaseFirestore.getInstance();
-    private val collectionRef = db.collection("tasks");
+    private val collectionRef = db.collection("BMIs");
 
-    fun getTasks(onComplete: (List<Data>) -> Unit) {
+    fun getBMIs(onComplete: (List<Data>) -> Unit) {
         collectionRef.get().addOnSuccessListener { result ->
             val bmis = result.mapNotNull { it.toObject<Data>() }
             onComplete(bmis)
@@ -19,8 +19,10 @@ class DataManager private constructor() {
         }
     }
 
-    fun addTask(bmi: Data, onComplete: (Boolean) -> Unit) {
+    fun addBMI(bmi: Data, onComplete: (Boolean) -> Unit) {
         collectionRef.add(bmi).addOnSuccessListener { onComplete(true) }
             .addOnFailureListener { onComplete(false) }
     }
+
+
 }
