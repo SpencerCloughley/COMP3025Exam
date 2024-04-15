@@ -19,28 +19,45 @@ class MainActivity : AppCompatActivity()
         //Conversion between imperial and metric on radio button switch
 
 
+        //Submit button to calculate BMI
         binding.submitButton.setOnClickListener {
             //Take all information from fields
             val name = binding.nameInput.text
             val age = binding.ageInput.text
-            val height = binding.heightInput.text
-            val weight = binding.weightInput.text
+            val height = binding.heightInput.text.toString()
+            var doubleHeight = height.toDouble()
+            doubleHeight = doubleHeight/100
+            val weight = Integer.parseInt(binding.weightInput.text.toString())
+
+
             //Test for imperial vs metric
-
-
+            val imperial = binding.imperial.isChecked
+            val metric = binding.metric.isChecked
             //Calculate BMI
-
+            var BMI = 0.0
+            if(imperial){
+                BMI = ((weight*703)/(doubleHeight*doubleHeight))
+            }
+            else if(metric){
+                BMI = (weight/(doubleHeight*doubleHeight))
+            }
             //Output BMI to user
+            BMI = Math.round(BMI * 100.0) / 100.0
+            binding.bmiOutput.text=BMI.toString()
+        }
 
+        //Reset button to reset fields
+        binding.resetButton.setOnClickListener {
+            binding.ageInput.text.clear()
+            binding.nameInput.text.clear()
+            binding.heightInput.text.clear()
+            binding.weightInput.text.clear()
+            binding.bmiOutput.text="0.0"
         }
 
         // TODO - You should probably replace this
         // Next Button - created for debugging purposes only
         binding.nextButton.setOnClickListener {
-            //Take all information from fields
-
-            //Save info to database
-
             //Switch to details view
             val intent = Intent(this, DetailActivity::class.java)
             startActivity(intent)
